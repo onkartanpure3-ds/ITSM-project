@@ -1,0 +1,20 @@
+-- Create each as a New Measure (Modeling > New Measure). Table name = TicketsTable.
+
+Total Tickets = COUNTROWS ( TicketsTable )
+
+Open Tickets =
+CALCULATE ( COUNTROWS ( TicketsTable ), TicketsTable[Status] = "Open" )
+
+In Progress Tickets =
+CALCULATE ( COUNTROWS ( TicketsTable ), TicketsTable[Status] = "In Progress" )
+
+Closed Tickets =
+CALCULATE ( COUNTROWS ( TicketsTable ), TicketsTable[Status] = "Closed" )
+
+SLA Met Tickets =
+CALCULATE ( COUNTROWS ( TicketsTable ), TicketsTable[SLA Status] = "Met SLA" )
+
+-- Format as Percentage. Denominator = closed tickets only (unresolved tickets are not yet measurable).
+% SLA Compliance = DIVIDE ( [SLA Met Tickets], [Closed Tickets], 0 )
+
+Avg Resolution Hours = AVERAGE ( TicketsTable[Resolution Hours] )
